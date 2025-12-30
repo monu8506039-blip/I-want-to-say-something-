@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Oyee Suno</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      background:linear-gradient(135deg,#ff6a88,#ff99ac);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:Arial, sans-serif;
+      color:white;
+      text-align:center;
+      overflow:hidden;
+    }
+    .box{
+      background:rgba(0,0,0,0.25);
+      padding:25px;
+      border-radius:20px;
+      width:90%;
+      max-width:400px;
+    }
+    h1{
+      font-size:26px;
+      margin-bottom:20px;
+    }
+    button{
+      font-size:18px;
+      padding:12px 25px;
+      border:none;
+      border-radius:25px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+    #msg{
+      font-size:22px;
+      margin-top:20px;
+    }
+    .big{
+      font-size:42px;
+      animation: grow 1.5s infinite alternate;
+    }
+    @keyframes grow{
+      from{transform:scale(1);}
+      to{transform:scale(1.2);}
+    }
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      font-size:28px;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float{
+      from{transform:translateY(0);opacity:1;}
+      to{transform:translateY(-110vh);opacity:0;}
+    }
+    .sticker{
+      font-size:70px;
+      margin-top:15px;
+      animation:bounce 1s infinite alternate;
+    }
+    @keyframes bounce{
+      from{transform:translateY(0);}
+      to{transform:translateY(-10px);}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+  <h1 id="title">Oyee cutie, ek baat kehni thi 😅</h1>
+  <button onclick="step1()">Bol</button>
+</div>
+
+<script>
+function step1(){
+  box.innerHTML = `
+    <h1>Sach me bolun? 🤭</h1>
+    <button onclick="step2()">Haa yaar</button>
+  `;
+}
+
+function step2(){
+  box.innerHTML = `
+    <div id="msg" class="big">
+      Tu pyaari si “moti” hai 💖😜
+    </div>
+    <div class="sticker">🐻💗</div>
+  `;
+}
+
+/* floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.innerText="💖";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
